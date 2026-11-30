@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "conxian.governance-taxonomy.v1",
+  "taxonomyVersion": "0.0",
+  "status": "draft",
+  "published": false,
+  "provider": {
+    "id": "governance",
+    "repository": "Conxian/governance-provider"
+  },
+  "visibility": "public",
+  "capabilities": [
+    { "id": "membership-observe", "operationClass": "observe" },
+    { "id": "proposal-observe", "operationClass": "observe" },
+    { "id": "vote-cast", "operationClass": "write" },
+    { "id": "tally-observe", "operationClass": "observe" },
+    { "id": "delegate-observe", "operationClass": "observe" }
+  ],
+  "evidenceDimensions": [
+    "reproducible-build",
+    "source",
+    "test",
+    "deployment",
+    "runtime"
+  ],
+  "anchorFamilies": [
+    { "family": "stacks-burn", "minConfirmations": 1, "appliesTo": "routine" },
+    { "family": "bitcoin-l1", "minConfirmations": 6, "appliesTo": "binding" }
+  ],
+  "signatureAlgorithms": ["ed25519", "secp256k1"],
+  "revisionRule": "additive->minor; breaking->major; 90-day deprecation window",
+  "note": "Placeholder draft. publication is blocked on conxius-platform#1167 (founding franchise). No version is published and none is accepted by the platform until #1167 resolves."
+}
