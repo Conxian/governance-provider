@@ -1,0 +1,30 @@
+# Minimal, real CI for a taxonomy/docs repository: validate every JSON file and the
+# required documents. This replaces the previous "no config" pipeline error.
+version: 2.1
+jobs:
+  validate:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run:
+          name: Validate taxonomy JSON
+          command: |
+            python3 - <<'PY'
+            import glob, json, sys
+            files = sorted(glob.glob("taxonomy/*.json"))
+            if not files:
+                sys.exit("no taxonomy/*.json found")
+            for f in files:
+                json.load(open(f)); print("ok", f)
+            PY
+      - run:
+          name: Required documents present
+          command: |
+            for f in README.md constitution.md taxonomy/README.md; do
+              test -f "$f" || { echo "missing $f"; exit 1; }
+            done
+workflows:
+  ci:
+    jobs:
+      - validate
